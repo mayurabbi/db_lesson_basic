@@ -1,5 +1,5 @@
-CREATE TABLE `departments` 
-(`department_id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE `departments` (
+`department_id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
 `name` VARCHAR (20) NOT NULL,
 `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP);
@@ -32,16 +32,16 @@ VALUES
 
 INSERT INTO reports (person_id,content)
 VALUES
-(1, '日報いちご'),
-(2, '日報ばなな'),
-(3, '日報もも'),
-(4, '日報みかん'),
-(5, '日報メロン'),
-(6, '日報ぶどう'),
-(7, '日報マンゴー'),
-(8, '日報マスカット'),
-(9, '日報キウイ'),
-(10, '日報パイナップル'),
+(1, '日報いちご進捗記録について'),
+(2, '日報ばなな進捗記録について'),
+(3, '日報もも進捗記録について'),
+(4, '日報みかん進捗記録について'),
+(5, '日報メロン進捗記録について'),
+(6, '日報ぶどう進捗記録について'),
+(7, '日報マンゴー進捗記録について'),
+(8, '日報マスカット進捗記録について'),
+(9, '日報キウイ進捗記録について'),
+(10, '日報パイナップル進捗記録について'),
 
 UPDATE people SET department_id = 1 WHERE person_id IN (1, 3);
 UPDATE people SET department_id = 2 WHERE person_id = 3;
@@ -49,6 +49,7 @@ UPDATE people SET department_id = 4 WHERE person_id IN (4, 6);
 UPDATE people SET department_id = 3 WHERE person_id = 2
 
 DELETE FROM people WHERE created_at = '2026-04-27 12:28:03';
+--↑存在しないperson IDの対象を消してしまったものです。。--
 
 --Q5 年齢の降順(ORDER BY DESC)で男性の(gender)名前と年齢(name,age)を取得(SELECT)してください--
 SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
@@ -74,7 +75,7 @@ ON people.department_id = departments.department_id
 INNER JOIN reports
 ON people.person_id = reports.person_id;
 
-mysql> SELECT people.name as 未提出者 FROM people LEFT OUTER JOIN reports ON people.person_id = reports.person_id  WHERE reports.person_id IS NULL;
+SELECT people.name as 未提出者 FROM people LEFT OUTER JOIN reports ON people.person_id = reports.person_id  WHERE reports.person_id IS NULL;
 
 
 --Q11  日報を一つも提出していない人の名前一覧を取得してください--
